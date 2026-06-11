@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نگار صفری | رزومه حرفه‌ای</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #0a0a0a;
+            color: #ededed;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #8b5cf6; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideRight {
+            0% { opacity: 0; transform: translateX(-40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        @keyframes profileGlow {
+            0% { box-shadow: 0 0 0 0 rgba(139,92,246,0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(139,92,246,0); }
+            100% { box-shadow: 0 0 0 0 rgba(139,92,246,0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #a855f7; }
+        }
+        @keyframes cardIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .typed-text {
+            display: inline-block;
+            border-left: 3px solid #a855f7;
+            padding-left: 8px;
+            animation: blink 0.7s step-end infinite;
+            font-weight: 600;
+        }
+
+        .fade-up { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+        .slide-right { animation: slideRight 0.6s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: #6d28d9;
+            transform: scale(1.05);
+            box-shadow: 0 0 18px #8b5cf6;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1.5px solid #8b5cf6;
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(139,92,246,0.2);
+            transform: scale(1.05);
+        }
+
+        .profile-wrapper { display: flex; justify-content: center; margin-bottom: 24px; }
+        .profile-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid #8b5cf6;
+            animation: profileGlow 2s infinite, float 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+            padding: 3px;
+            overflow: hidden;
+        }
+        .profile-image:hover { transform: scale(1.05); }
+        .profile-image img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+        .card {
+            background: rgba(20,20,20,0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #2a2a2a;
+            border-radius: 28px;
+            padding: 28px;
+            transition: all 0.25s ease;
+        }
+        .card:hover {
+            border-color: #8b5cf6;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(139,92,246,0.15);
+        }
+
+        /* ===== PROJECT CARDS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .project-card.card-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card:hover {
+            border-color: #7c3aed;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(124,58,237,0.2);
+        }
+
+        .project-thumb {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .project-card:hover .project-thumb img {
+            transform: scale(1.07);
+        }
+        .project-thumb .thumb-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+        .thumb-fallback i { font-size: 52px; color: rgba(255,255,255,0.9); }
+        .thumb-fallback span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5) 100%);
+        }
+
+        .project-body { padding: 20px; }
+        .project-title { font-size: 1rem; font-weight: 700; margin-bottom: 5px; color: #fff; }
+        .project-tech { font-size: 0.78rem; color: #888; margin-bottom: 16px; }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #222;
+            padding-top: 16px;
+        }
+        .project-link {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 0;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+        .project-link.github {
+            background: #1a1a1a;
+            color: #ccc;
+            border: 1px solid #333;
+        }
+        .project-link.github:hover {
+            background: #222;
+            color: #fff;
+            border-color: #555;
+        }
+        .project-link.site {
+            background: #7c3aed;
+            color: #fff;
+            border: 1px solid #7c3aed;
+        }
+        .project-link.site:hover {
+            background: #6d28d9;
+            box-shadow: 0 0 14px rgba(124,58,237,0.5);
+        }
+
+        /* ===== SKILL BARS ===== */
+        .skill-item { margin-bottom: 20px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .skill-bar-bg { width: 100%; background: #2d2d2d; border-radius: 30px; height: 8px; overflow: hidden; }
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #3b82f6);
+            border-radius: 30px;
+            width: 0;
+            transition: width 1.2s ease-out;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline { position: relative; padding-right: 28px; border-right: 2px solid #8b5cf6; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-dot {
+            position: absolute;
+            right: -37px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: #a855f7;
+            border-radius: 50%;
+            border: 2px solid #0a0a0a;
+            transition: 0.2s;
+        }
+        .timeline-item:hover .timeline-dot { transform: scale(1.3); background: #c084fc; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+
+        .bg-blur-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #7c3aed;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .scroll-top.show { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: #a855f7; transform: translateY(-4px); }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 28px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 20px; }
+            .hero-title { font-size: 2rem; }
+            .profile-image { width: 120px; height: 120px; }
+        }
+        @media (min-width: 600px) and (max-width: 900px) {
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blur-circle" style="width:400px;height:400px;background:#8b5cf6;top:-100px;left:-150px;"></div>
+    <div class="bg-blur-circle" style="width:500px;height:500px;background:#3b82f6;bottom:0;right:-150px;"></div>
+
+    <!-- هدر -->
+    <section style="min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;">
+        <div class="container">
+            <div class="profile-wrapper fade-up">
+                <div class="profile-image">
+                    <img src="./img/profile.jpg"
+                         alt="نگار صفری"
+                         onerror="this.src='https://ui-avatars.com/api/?name=%D9%86%DA%AF%D8%A7%D8%B1+%D8%B5%D9%81%D8%B1%DB%8C&background=7c3aed&color=fff&size=160&bold=true&length=2'">
+                </div>
+            </div>
+            <h1 class="hero-title fade-up" style="font-size:3.3rem;font-weight:800;margin-bottom:16px;">
+                <span class="gradient-text">نگار صفری</span>
+            </h1>
+            <p class="fade-up delay-1" style="font-size:1.4rem;color:#cbd5e1;margin-bottom:12px;">
+                <i class="fas fa-code" style="color:#a855f7;"></i>
+                <span class="typed-text" id="typedJob"></span>
+            </p>
+            <p class="fade-up delay-2" style="max-width:600px;margin:0 auto 28px auto;color:#9ca3af;">
+                ۱ سال سابقه یادگیری | مسلط به HTML، CSS، JavaScript، Git &amp; GitHub | در حال یادگیری PHP و بک‌اند
+            </p>
+            <div class="fade-up delay-3" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;">
+                <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> ارتباط با من</a>
+                <a href="#projects" class="btn-outline"><i class="fas fa-code"></i> نمونه کارها</a>
+            </div>
+        </div>
+        <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);animation:bounceSoft 1.5s infinite;cursor:pointer;" onclick="document.querySelector('#aboutSection').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-chevron-down" style="color:#a855f7;font-size:26px;"></i>
+        </div>
+    </section>
+
+    <!-- درباره من و مهارت‌ها -->
+    <section id="aboutSection" class="container" style="margin:30px auto 50px;">
+        <div class="grid-2">
+            <div class="card fade-up">
+                <h2 style="font-size:1.9rem;margin-bottom:20px;display:flex;gap:10px;">
+                    <i class="fas fa-user-astronaut" style="color:#a855f7;"></i> درباره من
+                </h2>
+                <p style="color:#ddd;line-height:1.9;">
+                    من <strong class="gradient-text">نگار صفری</strong>، توسعه‌دهنده فرانت‌اند هستم. عاشق خلق تجربه‌های کاربری زیبا و روان.
+                    با HTML، CSS، Tailwind، JavaScript و Git/GitHub کار می‌کنم. هم‌اکنون به‌عنوان کارآموز در
+                    <span style="color:#c084fc;">شرکت ارغوان رایانه</span> فعالیت دارم و مشغول یادگیری PHP و مسیر بک‌اند هستم.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+                    <span style="background:#1e1a3a;padding:6px 18px;border-radius:40px;font-size:0.85rem;">HTML5/CSS3</span>
+                    <span style="background:#1e1a3a;padding:6px 18px;border-radius:40px;font-size:0.85rem;">Tailwind</span>
+                    <span style="background:#1e1a3a;padding:6px 18px;border-radius:40px;font-size:0.85rem;">JavaScript</span>
+                    <span style="background:#1e1a3a;padding:6px 18px;border-radius:40px;font-size:0.85rem;">Git/GitHub</span>
+                    <span style="background:#1e1a3a;padding:6px 18px;border-radius:40px;font-size:0.85rem;">PHP (Learning)</span>
+                </div>
+            </div>
+            <div class="card slide-right">
+                <h2 style="font-size:1.9rem;margin-bottom:24px;display:flex;gap:10px;">
+                    <i class="fas fa-chart-line" style="color:#a855f7;"></i> مهارت‌های فنی
+                </h2>
+                <div class="skill-item">
+                    <div class="skill-header"><span>HTML &amp; CSS</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Tailwind CSS</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>JavaScript</span><span>75%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Git &amp; GitHub</span><span>80%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>PHP (در حال یادگیری)</span><span>50%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="50"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سابقه کاری -->
+    <section class="container" style="margin:40px auto;">
+        <div class="card fade-up">
+            <h2 style="font-size:1.9rem;text-align:center;margin-bottom:40px;">
+                <i class="fas fa-briefcase"></i> سابقه کاری
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="font-size:1.4rem;">کارآموز فرانت‌اند - ارغوان رایانه</h3>
+                    <p style="color:#c084fc;font-size:0.9rem;">۱۴۰۳ - اکنون</p>
+                    <p style="color:#ccc;">همکاری در تیم توسعه UI، پیاده‌سازی کامپوننت‌های تعاملی با HTML/CSS/JS، استفاده از Git برای کنترل نسخه، بهینه‌سازی پروژه‌ها با رویکرد ریسپانسیو.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="font-size:1.4rem;">توسعه‌دهنده مستقل (پروژه‌های شخصی)</h3>
+                    <p style="color:#c084fc;font-size:0.9rem;">۱۴۰۲ - اکنون</p>
+                    <p style="color:#ccc;">طراحی سایت رزومه شخصی، اپلیکیشن آب و هوا با API، اپلیکیشن Todo با ذخیره‌سازی محلی، قالب فروشگاهی ریسپانسیو.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نمونه کارها — ۳ کارت -->
+    <section id="projects" class="container" style="margin:70px auto;">
+        <div style="text-align:center;margin-bottom:50px;">
+            <h2 style="font-size:2.2rem;display:inline-block;border-bottom:4px solid #a855f7;padding-bottom:8px;">نمونه کارها</h2>
+        </div>
+
+        <div class="projects-grid">
+
+            <!-- کارت ۱ -->
+            <div class="project-card">
+                <div class="project-thumb">
+                    <img src="./img/shope.png" alt="سایت رزومه">
+                    <div class="thumb-fallback" style="background:linear-gradient(145deg,#4c1d95,#7c3aed);">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>HTML · CSS · JS</span>
+                    </div>
+                    <div class="thumb-overlay"></div>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">سایت فروشگاهی لوازم دیجیتالی</h3>
+                   
+                    <div class="project-links">
+                        <a href="GITHUB_LINK_1" target="_blank" class="project-link github">
+                            <i class="fab fa-github"></i> گیت‌هاب
+                        </a>
+                        <a href="SITE_LINK_1" target="_blank" class="project-link site">
+                            <i class="fas fa-globe"></i> سایت
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت ۲ -->
+            <div class="project-card">
+                <div class="project-thumb">
+                     <img src="./img/coffee.png" alt="سایت رزومه">
+                    <div class="thumb-fallback" style="background:linear-gradient(145deg,#0e7490,#06b6d4);">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                        <span>JavaScript </span>
+                    </div>
+                    <div class="thumb-overlay"></div>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title"> سایت کافی شاپ و فروش قهوه</h3>
+                  
+                    <div class="project-links">
+                        <a href="GITHUB_LINK_2" target="_blank" class="project-link github">
+                            <i class="fab fa-github"></i> گیت‌هاب
+                        </a>
+                        <a href="SITE_LINK_2" target="_blank" class="project-link site">
+                            <i class="fas fa-globe"></i> سایت
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت ۳ -->
+            <div class="project-card">
+                <div class="project-thumb">
+                     <img src="./img/hatam.png" alt="سایت رزومه">
+                    <div class="thumb-fallback" style="background:linear-gradient(145deg,#b45309,#f97316);">
+                        <i class="fas fa-check-double"></i>
+                        <span>JS · localStorage</span>
+                    </div>
+                    <div class="thumb-overlay"></div>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">سایت گالخانه حاتم که پیاده سازی شده سایت اصلی  است :https://hatamagro.com/</h3>
+                    <p class="project-tech">JavaScript · localStorage</p>
+                    <div class="project-links">
+                        <a href="GITHUB_LINK_3" target="_blank" class="project-link github">
+                            <i class="fab fa-github"></i> گیت‌هاب
+                        </a>
+                        <a href="SITE_LINK_3" target="_blank" class="project-link site">
+                            <i class="fas fa-globe"></i> سایت
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- تماس -->
+    <section id="contact" class="container" style="margin:60px auto 90px;">
+        <div class="card" style="text-align:center;">
+            <h2 style="font-size:2rem;margin-bottom:35px;">راه‌های ارتباطی</h2>
+            <div class="grid-2" style="gap:24px;">
+                <div>
+                    <div style="display:flex;align-items:center;gap:16px;background:#0e0e0e;padding:14px 20px;border-radius:60px;margin-bottom:18px;">
+                        <i class="fas fa-envelope" style="color:#a855f7;font-size:26px;"></i>
+                        <div>
+                            <p style="font-size:13px;color:#aaa;">ایمیل</p>
+                            <a href="mailto:negarsafari13822020@gmail.com" style="color:white;">negarsafari13822020@gmail.com</a>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:16px;background:#0e0e0e;padding:14px 20px;border-radius:60px;">
+                        <i class="fas fa-phone-alt" style="color:#a855f7;font-size:26px;"></i>
+                        <div>
+                            <p style="font-size:13px;color:#aaa;">شماره تماس</p>
+                            <a href="tel:09226550394" style="color:white;">۰۹۲۲۶۵۵۰۳۹۴</a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display:flex;align-items:center;gap:16px;background:#0e0e0e;padding:14px 20px;border-radius:60px;margin-bottom:18px;">
+                        <i class="fab fa-github" style="color:#a855f7;font-size:26px;"></i>
+                        <div>
+                            <p style="font-size:13px;color:#aaa;">گیت‌هاب</p>
+                            <a href="https://github.com/negar0safari?tab=repositories" target="_blank" style="color:white;">github.com/negar0safari</a>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:16px;background:#0e0e0e;padding:14px 20px;border-radius:60px;">
+                        <i class="fab fa-linkedin" style="color:#a855f7;font-size:26px;"></i>
+                        <div>
+                            <p style="font-size:13px;color:#aaa;">لینکدین</p>
+                            <a href="#" id="linkedinLink" style="color:white;">https://www.linkedin.com/in/negar-safari-450a4937a?utm_source=share_via&utm_content=profile&utm_medium=member_android</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- فرم تماس -->
+            <div style="margin-top:44px;">
+                <h3 style="margin-bottom:18px;">ارسال پیام سریع</h3>
+                <form id="demoForm" style="display:flex;flex-direction:column;gap:16px;max-width:500px;margin:0 auto;">
+                    <input type="text" placeholder="نام شما" style="background:#1a1a1a;border:1px solid #333;padding:12px 18px;border-radius:50px;color:white;font-family:'Vazirmatn',sans-serif;">
+                    <input type="email" placeholder="ایمیل شما" style="background:#1a1a1a;border:1px solid #333;padding:12px 18px;border-radius:50px;color:white;font-family:'Vazirmatn',sans-serif;">
+                    <textarea rows="3" placeholder="متن پیام..." style="background:#1a1a1a;border:1px solid #333;padding:12px 18px;border-radius:30px;color:white;font-family:'Vazirmatn',sans-serif;resize:none;"></textarea>
+                    <button type="button" onclick="submitDemoForm()" class="btn-primary" style="justify-content:center;">ارسال پیام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center;border-top:1px solid #222;padding:35px 20px;color:#6b7280;">
+        <p>طراحی شده با <i class="fas fa-heart" style="color:#a855f7;"></i> توسط نگار صفری | ۱۴۰۴</p>
+        <div style="display:flex;justify-content:center;gap:28px;margin-top:18px;">
+            <a href="https://github.com/negar0safari?tab=repositories" target="_blank" style="color:#aaa;font-size:22px;"><i class="fab fa-github"></i></a>
+            <a href="#" id="linkedinFooter" style="color:#aaa;font-size:22px;"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:negarsafari13822020@gmail.com" style="color:#aaa;font-size:22px;"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <div class="scroll-top" id="scrollTopBtn">
+        <i class="fas fa-arrow-up" style="color:white;font-size:22px;"></i>
+    </div>
+
+    <script>
+        // تایپ‌رایتر
+        const jobs = ["توسعه‌دهنده فرانت‌اند", "علاقه‌مند به بک‌اند"];
+        let jobIndex = 0, charIndex = 0, isDeleting = false;
+        const typedEl = document.getElementById('typedJob');
+        function typeEffect() {
+            const cur = jobs[jobIndex];
+            typedEl.textContent = isDeleting ? cur.substring(0, charIndex - 1) : cur.substring(0, charIndex + 1);
+            isDeleting ? charIndex-- : charIndex++;
+            if (!isDeleting && charIndex === cur.length) { isDeleting = true; setTimeout(typeEffect, 2000); return; }
+            if (isDeleting && charIndex === 0) { isDeleting = false; jobIndex = (jobIndex + 1) % jobs.length; setTimeout(typeEffect, 500); return; }
+            setTimeout(typeEffect, isDeleting ? 50 : 100);
+        }
+        typeEffect();
+
+        // نوارهای مهارت
+        const skillFills = document.querySelectorAll('.skill-bar-fill');
+        function animateSkills() {
+            skillFills.forEach(fill => {
+                const rect = fill.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80 && !fill.classList.contains('animated')) {
+                    fill.style.width = fill.getAttribute('data-width') + '%';
+                    fill.classList.add('animated');
+                }
+            });
+        }
+        window.addEventListener('scroll', animateSkills);
+        window.addEventListener('load', animateSkills);
+
+        // انیمیشن ورود کارت‌های پروژه
+        const projectCards = document.querySelectorAll('.project-card');
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('card-visible'), i * 120);
+                }
+            });
+        }, { threshold: 0.1 });
+        projectCards.forEach(card => cardObserver.observe(card));
+
+        // لینکدین
+        function linkedinAlert(e) {
+            e.preventDefault();
+            alert("لینکدین من به زودی فعال می‌شود. از طریق ایمیل یا گیت‌هاب در ارتباط باشید.");
+        }
+        document.getElementById('linkedinLink')?.addEventListener('click', linkedinAlert);
+        document.getElementById('linkedinFooter')?.addEventListener('click', linkedinAlert);
+
+        // فرم دمو
+        window.submitDemoForm = function() {
+            alert("پیام شما با موفقیت ارسال شد! (نسخه نمایشی)");
+            document.getElementById('demoForm').reset();
+        }
+
+        // اسکرول به بالا
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('show', window.scrollY > 400);
+        });
+        scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // اسکرول نرم
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = this.getAttribute('href');
+                if (target === "#" || target === "") return;
+                const el = document.querySelector(target);
+                if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+    </script>
+</body>
+</html>
